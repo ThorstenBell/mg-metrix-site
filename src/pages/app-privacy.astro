@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LegalArticle from '../components/LegalArticle.astro';
+import { company } from '../data/site';
+
+const lastUpdated = '2 December 2026';
+const supervisoryAuthority = { name: 'Autoriteit Persoonsgegevens', url: 'https://autoriteitpersoonsgegevens.nl' };
+const email = company.privacyEmail;
+---
+
+<Layout
+	title="App privacy notice · MG Metrix"
+	description="How the MG Metrix app for iPhone, Android and the web handles your personal data, including training and health data, and how to have it deleted."
+>
+	<LegalArticle title="App privacy notice" lastUpdated={lastUpdated}>
+		<p slot="intro" class="text-lg">
+			This notice explains how personal data is handled in the <strong>MG Metrix app</strong> on iPhone, Android and the web, including your training business's own web address (such as <em>yourgym.mgmetrix.com</em>). The website mgmetrix.com has its own <a href="/privacy/">privacy notice</a>.
+		</p>
+
+		<section>
+			<h2>Who is responsible for your data</h2>
+			<p>
+				Personal training businesses use MG Metrix to coach their clients. Your account is created by the training business that invited you. That business decides what is recorded about you and why, so it is the <strong>data controller</strong> for your account.
+			</p>
+			<p>
+				W3BL makes and hosts MG Metrix. For your account, W3BL acts as the business's <strong>data processor</strong>: it handles your data only on the business's instructions and under a data processing agreement, and only to run the app for them.
+			</p>
+			<p>
+				W3BL is the controller only for the small amount of data it needs to run the platform itself: the sign-in directory that finds which business an email address belongs to, server logs and error reports.
+			</p>
+			<p>
+				For questions about your data, contact your training business first. You can also contact W3BL: {company.legalName}, {company.address}, KvK {company.kvk}, <a href={`mailto:${email}`}>{email}</a>.
+			</p>
+		</section>
+
+		<section>
+			<h2>What data the app holds</h2>
+			<ul>
+				<li>
+					<strong>Account details:</strong> your name, email address, role (client, coach or admin), the coach you're assigned to, your language and units, and, if given, your gender and date of birth. Your password is stored only as a secure hash. If you sign in with Apple or Google, we store the account ID that Apple or Google gives us.
+				</li>
+				<li>
+					<strong>Training data:</strong> programmes your coach assigns you, workouts that you or your coach log (exercises, sets, reps, weights, times, distances and effort ratings), notes from you and your coach, and the personal records calculated from them.
+				</li>
+				<li>
+					<strong>Forms:</strong> your answers to forms your training business asks you to fill in, such as an intake health questionnaire (PAR-Q), consent forms with your signature, and check-ins before and after a workout.
+				</li>
+				<li>
+					<strong>Body measurements and photos:</strong> bodyweight and other measurements, progress photos, and photos or videos attached to workouts, if you or your coach add them.
+				</li>
+				<li>
+					<strong>Sign-in sessions:</strong> the device and browser type of each signed-in session, so that you can see and end your sessions.
+				</li>
+				<li>
+					<strong>Notifications:</strong> a device token so the app can send you push notifications, if you allow them.
+				</li>
+				<li>
+					<strong>Technical data:</strong> server logs with your IP address and the requests made, and error reports when something goes wrong.
+				</li>
+			</ul>
+
+			<h3>Health data</h3>
+			<p>
+				Some of this is health data, which the GDPR treats as a special category: for example health questionnaire answers, injuries, bodyweight and body composition. Your training business asks for your explicit consent before processing it, usually through a consent form in the app. You can withdraw that consent at any time by contacting your business. This doesn't affect anything done before you withdrew it, but your business may then no longer be able to coach you through the app.
+			</p>
+
+			<h3>What the app doesn't do</h3>
+			<p>
+				The app shows no advertising and contains no analytics or tracking tools. Your data is not sold or used for profiling. The app doesn't access your location, contacts, or the Apple Health or Health Connect apps on your phone.
+			</p>
+		</section>
+
+		<section>
+			<h2>Why it's used</h2>
+			<ul>
+				<li><strong>To provide coaching:</strong> showing your programme, logging workouts, and letting your coach review your training, forms and progress.</li>
+				<li><strong>To sign you in</strong> and keep your account secure.</li>
+				<li><strong>To notify you</strong> about new programmes, forms that need filling in, and your coach's feedback.</li>
+				<li><strong>To keep the service running:</strong> backups, fixing errors and protecting against misuse.</li>
+			</ul>
+			<p>
+				For your training business, the legal basis is usually the contract it has with you (Article 6(1)(b) GDPR), and your explicit consent for health data (Article 9(2)(a)). For the data W3BL controls, the basis is W3BL's legitimate interest in running a secure and reliable service (Article 6(1)(f)).
+			</p>
+		</section>
+
+		<section>
+			<h2>Who can see it</h2>
+			<ul>
+				<li><strong>Your training business:</strong> coaches see the clients assigned to them, and the business's admins see everyone in the business. Notes a coach keeps about a client are visible to coaches only.</li>
+				<li><strong>Nobody at other businesses:</strong> every business has its own separate database, and only people the business invites can sign in.</li>
+				<li><strong>W3BL:</strong> only when needed to run, support or secure the service, or when your business asks for help.</li>
+			</ul>
+		</section>
+
+		<section>
+			<h2>Service providers</h2>
+			<ul>
+				<li>
+					<strong>Hetzner Online GmbH</strong> (Germany) provides the servers, database, file storage and backups. All app data is stored in Germany.
+				</li>
+				<li>
+					<strong>Apple and Google</strong> handle sign-in when you choose Sign in with Apple or Sign in with Google, and deliver push notifications to your phone (Apple Push Notification service and Firebase Cloud Messaging). A notification's text passes through them on its way to your device.
+				</li>
+				<li>
+					<strong>The App Store and Google Play</strong> distribute the app. Apple's and Google's own privacy policies apply to downloading it.
+				</li>
+			</ul>
+			<p>
+				Error reporting and uptime monitoring run on W3BL's own servers at Hetzner, not with a third party. Where Apple or Google process data outside the European Economic Area, the transfer is protected by the EU–US Data Privacy Framework or the European Commission's Standard Contractual Clauses.
+			</p>
+		</section>
+
+		<section>
+			<h2>Data on your device</h2>
+			<p>
+				The app keeps a copy of your training data on your phone so that you can keep logging without a signal; it syncs once you're back online. Your sign-in is kept in your phone's secure storage. Deleting the app removes this data from your phone.
+			</p>
+		</section>
+
+		<section>
+			<h2>How long it's kept</h2>
+			<ul>
+				<li>Your data is kept for as long as your account is active.</li>
+				<li>When your training business deactivates your account, your history stays available to its coaches for the retention period the business sets (one year unless it chooses otherwise). After that it's deleted or anonymised.</li>
+				<li>If you ask for your data to be deleted, it's deleted within one month. See <a href="/delete-data/">Delete your data</a>.</li>
+				<li>Sign-in sessions end after 60 days without use.</li>
+				<li>Backups are kept for 30 days and then overwritten, so deleted data disappears from backups within 30 days.</li>
+				<li>Server logs are rotated automatically and kept only briefly.</li>
+				<li>If your training business stops using MG Metrix, its database is deleted after a final export is handed to the business.</li>
+			</ul>
+		</section>
+
+		<section>
+			<h2>Your rights</h2>
+			<p>Under the GDPR you have the right to:</p>
+			<ul>
+				<li>access the personal data held about you and get a copy</li>
+				<li>have inaccurate data corrected (you can edit most of your profile and workouts in the app)</li>
+				<li>have your data deleted</li>
+				<li>restrict or object to how it's used</li>
+				<li>receive your data in a portable format</li>
+				<li>withdraw your consent for health data</li>
+			</ul>
+			<p>
+				Contact your training business to use these rights. You can also email <a href={`mailto:${email}`}>{email}</a> or use the <a href="/delete-data/">data deletion request form</a>; W3BL will pass your request to your business and help carry it out. You'll get a reply within one month. You also have the right to complain to a data protection authority, such as the Dutch <a href={supervisoryAuthority.url}>{supervisoryAuthority.name}</a>.
+			</p>
+		</section>
+
+		<section>
+			<h2>Children</h2>
+			<p>
+				MG Metrix is meant for adults. If you are under 16, your training business needs consent from a parent or guardian before creating an account for you.
+			</p>
+		</section>
+
+		<section>
+			<h2>Changes to this notice</h2>
+			<p>If the way the app handles personal data changes, this page and the date at the top will be updated.</p>
+		</section>
+	</LegalArticle>
+</Layout>

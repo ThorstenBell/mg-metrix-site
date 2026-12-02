@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LegalArticle from '../components/LegalArticle.astro';
+import { company, forms } from '../data/site';
+
+const email = company.privacyEmail;
+const requestTypes = [
+	{ value: 'App account and data', label: 'My MG Metrix app account and data' },
+	{ value: 'Demo request', label: 'A demo request I sent through this website' },
+	{ value: 'Both', label: 'Both' },
+];
+---
+
+<Layout
+	title="Delete your data · MG Metrix"
+	description="Request deletion of your MG Metrix app account and data, or of a demo request sent through mgmetrix.com."
+>
+	<LegalArticle title="Delete your data">
+		<p slot="intro" class="text-lg">
+			Use this page to have your <strong>MG Metrix app account and data</strong> deleted, or a <strong>demo request</strong> you sent through this website. MG Metrix is made by {company.legalName}.
+		</p>
+
+		<section>
+			<h2>How to request deletion</h2>
+			<ul>
+				<li>Fill in the form below, or email <a href={`mailto:${email}`}>{email}</a> from the address your account or demo request uses.</li>
+				<li>We'll reply to that address to confirm the request comes from you.</li>
+				<li>For an app account, we pass your request to your training business, which is responsible for your account, and carry out the deletion once it has confirmed.</li>
+				<li>We complete your request within one month and email you when it's done.</li>
+			</ul>
+			<p>
+				If you use the app, you can also ask an admin at your training business to delete your account directly.
+			</p>
+		</section>
+
+		<section>
+			<h2>What gets deleted</h2>
+			<h3>App account and data</h3>
+			<p>
+				Your account and everything linked to it: your profile, linked Apple or Google sign-in, workouts and personal records, notes, form answers, body measurements, photos and videos, sign-in sessions and notification tokens.
+			</p>
+			<p>
+				Your training business may need to keep some records for longer where the law requires it, such as a signed consent form. If so, we'll tell you what is kept, why, and for how long.
+			</p>
+			<p>
+				Deletion is permanent. If you'd like a copy of your data first, say so in your request and we'll send it to you before deleting anything.
+			</p>
+
+			<h3>Demo request</h3>
+			<p>The details you sent with the demo form, deleted from our email and from Formspree, the service that receives the form.</p>
+
+			<h3>Backups</h3>
+			<p>Deleted data stays in encrypted backups for up to 30 days, after which the backups are overwritten.</p>
+		</section>
+
+		<section>
+			<h2>Request deletion</h2>
+			<form
+				id="delete-form"
+				action={forms.endpoint}
+				method="POST"
+				data-recaptcha-key={forms.recaptchaSiteKey}
+				aria-labelledby="delete-form-title"
+				class="mt-5 flex flex-col gap-4 rounded-[28px] border border-line bg-base-200 p-8 text-base-content"
+			>
+				<h3 id="delete-form-title" class="mt-0! text-[21px]">Data deletion request</h3>
+
+				<fieldset class="flex flex-col gap-2">
+					<legend class="mb-2 text-sm font-medium text-lead">What should we delete?</legend>
+					{requestTypes.map(({ value, label }, i) => (
+						<label class="flex items-center gap-3">
+							<input type="radio" name="Delete" value={value} required checked={i === 0} class="radio radio-primary radio-sm" />
+							<span>{label}</span>
+						</label>
+					))}
+				</fieldset>
+
+				<label class="flex flex-col gap-1.5">
+					<span class="text-sm font-medium text-lead">Name</span>
+					<input type="text" name="Name" autocomplete="name" required class="input w-full border-field" />
+				</label>
+				<label class="flex flex-col gap-1.5">
+					<span class="text-sm font-medium text-lead">Email</span>
+					<input type="email" name="Email" autocomplete="email" required aria-describedby="delete-email-hint" class="input w-full border-field" />
+					<span id="delete-email-hint" class="text-sm text-faint">The address your app account or demo request uses.</span>
+				</label>
+				<label class="flex flex-col gap-1.5">
+					<span class="text-sm font-medium text-lead">Training business <span class="text-faint">(for app accounts)</span></span>
+					<input type="text" name="Business" autocomplete="organization" class="input w-full border-field" />
+				</label>
+				<label class="flex flex-col gap-1.5">
+					<span class="text-sm font-medium text-lead">Anything else? <span class="text-faint">(optional)</span></span>
+					<textarea name="Message" rows="3" placeholder="For example, if you'd like a copy of your data first" class="textarea w-full border-field"></textarea>
+				</label>
+
+				<!-- Honeypot: Formspree drops submissions that fill this in -->
+				<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+				<input type="hidden" name="_subject" value="Data deletion request from the MG Metrix site" />
+
+				<button type="submit" class="btn btn-primary btn-lg mt-2">Send request</button>
+				<p class="text-sm text-muted">
+					We'll only use these details to handle your request. See our <a href="/privacy/">privacy notice</a>.
+				</p>
+				<p data-status role="status" aria-live="polite" tabindex="-1" class="min-h-6 text-sm outline-none"></p>
+			</form>
+		</section>
+	</LegalArticle>
+</Layout>
+
+<script>
+	import { enhanceFormspreeForm } from '../scripts/formspree';
+
+	const form = document.querySelector<HTMLFormElement>('#delete-form');
+	if (form) {
+		enhanceFormspreeForm(form, "Thanks, we've received your request. We'll email you to confirm it's you, and complete it within one month.");
+	}
+</script>

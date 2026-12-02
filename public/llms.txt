@@ -39,3 +39,5 @@ Book a demo: https://mgmetrix.com/#demo
 
 - [Home](https://mgmetrix.com/): product overview, features, roles, how it works, pricing, FAQ
 - [Privacy notice](https://mgmetrix.com/privacy): how website data, including demo requests, is handled
+- [App privacy notice](https://mgmetrix.com/app-privacy): how the MG Metrix app handles account, training and health data
+- [Delete your data](https://mgmetrix.com/delete-data): request deletion of an app account and its data, or of a demo request

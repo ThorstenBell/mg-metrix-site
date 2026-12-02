@@ -8,6 +8,21 @@ export const site = {
 	themeColor: '#111214',
 };
 
+// The legal entity behind MG Metrix, used on the privacy and data deletion pages
+export const company = {
+	legalName: 'W3BL',
+	address: 'Kolthofhorst 54, 7531 EP Enschede, the Netherlands',
+	kvk: '98605003',
+	vat: 'NL005342447B77',
+	privacyEmail: 'privacy@w3bl.com',
+};
+
+// The demo and data deletion forms both post to this Formspree form
+export const forms = {
+	endpoint: 'https://formspree.io/f/maeedpyb',
+	recaptchaSiteKey: '6LcZGhMuAAAAADCIX71opEYk0lWh3zvBt83u4k_4',
+};
+
 export const faqs = [
 	{
 		question: 'Does it work without a signal?',

@@ -1,13 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import LegalArticle from '../components/LegalArticle.astro';
+import { company as controller } from '../data/site';
 
-const controller = {
-	legalName: 'W3BL',
-	address: 'Kolthofhorst 54, 7531 EP Enschede, the Netherlands',
-	kvk: '98605003',
-	vat: 'NL005342447B77',
-	email: 'privacy@w3bl.com',
-};
 const hostingProvider = 'GitHub Pages (GitHub, Inc., United States)';
 const formRetention = 'up to 12 months';
 const supervisoryAuthority = { name: 'Autoriteit Persoonsgegevens', url: 'https://autoriteitpersoonsgegevens.nl' };
@@ -18,22 +13,17 @@ const lastUpdated = '2 December 2026';
 	title="Privacy notice · MG Metrix"
 	description="How MG Metrix collects, uses and protects personal data submitted through mgmetrix.com, and the rights you have under the GDPR."
 >
-	<article class="mx-auto flex max-w-190 flex-col gap-10 px-6 py-26 leading-relaxed text-lead [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-base-content [&_li]:ml-5 [&_li]:list-disc [&_p+p]:mt-3 [&_strong]:text-base-content [&_ul]:mt-3 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-1.5">
-		<header class="flex flex-col gap-4">
-			<p class="text-sm font-semibold uppercase tracking-[0.08em] text-primary">Legal</p>
-			<h1 class="text-[clamp(36px,5vw,56px)] font-bold leading-[1.06] tracking-[-0.03em] text-base-content">Privacy notice</h1>
-			<p class="text-faint">Last updated: {lastUpdated}</p>
-			<p class="text-lg">
-				This notice explains what personal data we collect through <strong>mgmetrix.com</strong>, why we collect it and what rights you have. It covers this website only. The MG Metrix app has its own privacy notice, which your training business will share with you.
-			</p>
-		</header>
+	<LegalArticle title="Privacy notice" lastUpdated={lastUpdated}>
+		<p slot="intro" class="text-lg">
+			This notice explains what personal data we collect through <strong>mgmetrix.com</strong>, why we collect it and what rights you have. It covers this website only. The MG Metrix app has its own <a href="/app-privacy/">app privacy notice</a>.
+		</p>
 
 		<section>
 			<h2>Who we are</h2>
 			<p>
 				MG Metrix is a product of W3BL. The data controller for this website is {controller.legalName}, {controller.address}, registered with the Dutch Chamber of Commerce (KvK) under number {controller.kvk} (VAT number {controller.vat}).
 			</p>
-			<p>For any privacy question or request, email <a href={`mailto:${controller.email}`}>{controller.email}</a>.</p>
+			<p>For any privacy question or request, email <a href={`mailto:${controller.privacyEmail}`}>{controller.privacyEmail}</a>.</p>
 		</section>
 
 		<section>
@@ -69,7 +59,7 @@ const lastUpdated = '2 December 2026';
 				</li>
 			</ul>
 			<p>
-				We don't sell your data or use it for profiling. The reCAPTCHA spam check is our only automated decision: it can block a form submission. If that happens, email us at <a href={`mailto:${controller.email}`}>{controller.email}</a> instead.
+				We don't sell your data or use it for profiling. The reCAPTCHA spam check is our only automated decision: it can block a form submission. If that happens, email us at <a href={`mailto:${controller.privacyEmail}`}>{controller.privacyEmail}</a> instead.
 			</p>
 		</section>
 
@@ -108,7 +98,7 @@ const lastUpdated = '2 December 2026';
 				<li>receive your data in a portable format</li>
 			</ul>
 			<p>
-				To use any of these rights, email <a href={`mailto:${controller.email}`}>{controller.email}</a>. We'll reply within one month. You also have the right to complain to the data protection authority, <a href={supervisoryAuthority.url}>{supervisoryAuthority.name}</a>.
+				To use any of these rights, email <a href={`mailto:${controller.privacyEmail}`}>{controller.privacyEmail}</a>. We'll reply within one month. To have your demo request deleted, you can also use the <a href="/delete-data/">data deletion request form</a>. You also have the right to complain to the data protection authority, <a href={supervisoryAuthority.url}>{supervisoryAuthority.name}</a>.
 			</p>
 		</section>
 
@@ -116,5 +106,5 @@ const lastUpdated = '2 December 2026';
 			<h2>Changes to this notice</h2>
 			<p>If we change how we handle personal data, we'll update this page and the date at the top.</p>
 		</section>
-	</article>
+	</LegalArticle>
 </Layout>
