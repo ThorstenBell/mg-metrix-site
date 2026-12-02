@@ -17,6 +17,19 @@ export const company = {
 	privacyEmail: 'privacy@w3bl.com',
 };
 
+// Prices excl. VAT, set by hand per currency (not converted live)
+export const pricing = {
+	perClient: { EUR: '3.00', GBP: '2.50' },
+	monthlyMinimum: { EUR: '60', GBP: '50' },
+	setupFee: { EUR: '199', GBP: '169' },
+};
+
+export const formatPrice = (amount: { EUR: string; GBP: string }) => ({ EUR: `€${amount.EUR}`, GBP: `£${amount.GBP}` });
+
+const perClient = formatPrice(pricing.perClient);
+const monthlyMinimum = formatPrice(pricing.monthlyMinimum);
+const setupFee = formatPrice(pricing.setupFee);
+
 // The demo and data deletion forms both post to this Formspree form
 export const forms = {
 	endpoint: 'https://formspree.io/f/maeedpyb',
@@ -42,7 +55,7 @@ export const faqs = [
 	},
 	{
 		question: 'How much does it cost?',
-		answer: '€2.50 per active client per month, with coaches included. There is a €49 monthly minimum and a €199 one-time setup fee for your branding, app setup and custom domain. Prices exclude VAT.',
+		answer: `${perClient.EUR} (${perClient.GBP}) per active client per month, with coaches included. There is a ${monthlyMinimum.EUR} (${monthlyMinimum.GBP}) monthly minimum and a ${setupFee.EUR} (${setupFee.GBP}) one-time setup fee for your branding, app setup and custom domain. Prices exclude VAT.`,
 	},
 	{
 		question: 'How do we get started?',

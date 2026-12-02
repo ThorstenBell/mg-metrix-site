@@ -1,5 +1,5 @@
 ---
-import { site, faqs } from '../data/site';
+import { site, faqs, pricing } from '../data/site';
 
 const organizationId = `${site.url}/#organization`;
 
@@ -40,18 +40,18 @@ const graph = {
 				'Exercise library',
 				'Separate database per business',
 			],
-			offers: {
+			offers: (['EUR', 'GBP'] as const).map((currency) => ({
 				'@type': 'Offer',
-				price: '2.50',
-				priceCurrency: 'EUR',
+				price: pricing.perClient[currency],
+				priceCurrency: currency,
 				priceSpecification: {
 					'@type': 'UnitPriceSpecification',
-					price: '2.50',
-					priceCurrency: 'EUR',
+					price: pricing.perClient[currency],
+					priceCurrency: currency,
 					valueAddedTaxIncluded: false,
 					unitText: 'active client per month',
 				},
-			},
+			})),
 			publisher: { '@id': organizationId },
 		},
 		{

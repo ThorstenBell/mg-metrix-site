@@ -6,13 +6,15 @@ Everything that still needs a decision or real content before mgmetrix.com goes 
 
 Done: the suggested model below is now on the site. A "seat" is an active client; coaches are included.
 
-**Suggested model** (from a market check in October 2026; validate against your own costs and with prospective customers):
+**Prices on the site** (raised from the October 2026 market check's suggestion of €2.50 per client and a €49 minimum):
 
-| | |
-|---|---|
-| Per active client | **€2.50 / month**, coaches included |
-| Monthly minimum | **€49** |
-| One-time setup | **€199** (branding, app setup, custom domain) |
+| | EUR | GBP |
+|---|---|---|
+| Per active client | **€3.00 / month** | **£2.50 / month** |
+| Monthly minimum | **€60** | **£50** |
+| One-time setup | **€199** | **£169** |
+
+Coaches are included; setup covers branding, app setup and a custom domain. Prices are set by hand per currency. Change prices in `src/data/site.ts` (and `public/llms.txt`, which is static).
 
 For context, competitors at ~50 clients charge roughly $55–140/month, and most put the branded app behind a higher tier or a setup fee (Trainerize ~$169). MG Metrix includes branding, a custom domain, a separate database per business and done-for-you setup, which supports pricing at or slightly above the middle of the market.
 

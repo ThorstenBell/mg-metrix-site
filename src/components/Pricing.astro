@@ -1,6 +1,15 @@
 ---
 import SectionIntro from './SectionIntro.astro';
 import mark from '../assets/brand/favicon-dark.svg?url';
+import { pricing, formatPrice } from '../data/site';
+
+const perClient = formatPrice(pricing.perClient);
+const monthlyMinimum = formatPrice(pricing.monthlyMinimum);
+const setupFee = formatPrice(pricing.setupFee);
+const currencies = [
+	{ code: 'EUR', label: '€ EUR' },
+	{ code: 'GBP', label: '£ GBP' },
+] as const;
 
 const included = [
 	'iOS, Android and web apps',
@@ -18,16 +27,27 @@ const included = [
 			title="Pay for the clients you coach."
 			lead="Simple per-client pricing for your business, with coaches included and invoiced directly. No subscriptions for your clients to manage in an app store."
 		/>
-		<div class="flex min-w-0 flex-[1_1_420px] flex-col gap-6 rounded-[28px] border border-tint-line bg-base-300 p-10 shadow-[0_0_0_1px_rgba(251,176,59,0.08),0_30px_60px_rgba(0,0,0,0.35)]">
+		<div class="price-card flex min-w-0 flex-[1_1_420px] flex-col gap-6 rounded-[28px] border border-tint-line bg-base-300 p-10 shadow-[0_0_0_1px_rgba(251,176,59,0.08),0_30px_60px_rgba(0,0,0,0.35)]">
 			<div class="flex items-center justify-between gap-4">
 				<span class="text-xl font-semibold">MG Metrix for teams</span>
 				<img src={mark} alt="" aria-hidden="true" class="size-14" />
 			</div>
-			<div class="flex flex-wrap items-baseline gap-2.5">
-				<span class="text-[56px] font-extrabold tracking-[-0.02em] text-primary">€2.50</span>
-				<span class="text-muted">per active client / month</span>
-			</div>
-			<p class="-mt-3 text-sm text-muted">Coaches included. €49 monthly minimum, €199 one-time setup. Prices excl. VAT.</p>
+			<fieldset class="join self-start" aria-label="Currency">
+				{currencies.map(({ code, label }, i) => (
+					<input type="radio" name="currency" value={code} aria-label={label} checked={i === 0} class="join-item btn btn-sm checked:btn-primary" />
+				))}
+			</fieldset>
+			{currencies.map(({ code }) => (
+				<div data-currency={code} class="-mt-2 flex flex-col gap-3">
+					<div class="flex flex-wrap items-baseline gap-2.5">
+						<span class="text-[56px] font-extrabold tracking-[-0.02em] text-primary">{perClient[code]}</span>
+						<span class="text-muted">per active client / month</span>
+					</div>
+					<p class="text-sm text-muted">
+						Coaches included. {monthlyMinimum[code]} monthly minimum, {setupFee[code]} one-time setup. Prices excl. VAT.
+					</p>
+				</div>
+			))}
 			<ul class="flex flex-col gap-3 text-[#D4D7DC]">
 				{included.map((item) => (
 					<li class="flex items-center gap-3">
@@ -40,3 +60,18 @@ const included = [
 		</div>
 	</div>
 </section>
+
+<style>
+	/* Show only the prices for the selected currency (both show where :has() isn't supported) */
+	.price-card:has(input[value='EUR']:checked) [data-currency='GBP'],
+	.price-card:has(input[value='GBP']:checked) [data-currency='EUR'] {
+		display: none;
+	}
+</style>
+
+<script>
+	// Default to pounds for visitors whose browser is set to the UK
+	const prefersGbp = navigator.languages.some((language) => /-GB$/i.test(language));
+	const gbp = document.querySelector<HTMLInputElement>('.price-card input[value="GBP"]');
+	if (prefersGbp && gbp) gbp.checked = true;
+</script>

@@ -23,8 +23,8 @@
 
 ## Pricing
 
-- €2.50 per active client per month, coaches included
-- €49 monthly minimum and a €199 one-time setup fee (branding, app setup, custom domain)
+- €3.00 (£2.50) per active client per month, coaches included
+- €60 (£50) monthly minimum and a €199 (£169) one-time setup fee (branding, app setup, custom domain)
 - Prices exclude VAT and are invoiced directly to the business. Clients do not pay through an app store.
 
 ## Getting started
