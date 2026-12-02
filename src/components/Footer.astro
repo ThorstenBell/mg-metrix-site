@@ -1,0 +1,22 @@
+---
+import lockup from '../assets/brand/lockup-dark.svg?url';
+
+const links = [
+	{ href: '/#features', label: 'Features' },
+	{ href: '/#pricing', label: 'Pricing' },
+	{ href: '/#faq', label: 'FAQ' },
+	{ href: '/privacy/', label: 'Privacy' },
+];
+---
+
+<footer class="border-t border-line">
+	<div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-5 px-6 py-10">
+		<img src={lockup} alt="MG Metrix" width="131" height="36" class="block h-9 w-auto" />
+		<nav aria-label="Footer" class="flex flex-wrap gap-6 text-sm">
+			{links.map(({ href, label }) => (
+				<a href={href} class="text-muted hover:text-base-content">{label}</a>
+			))}
+		</nav>
+		<p class="text-sm text-faint">© {new Date().getFullYear()} MG Metrix · A <a href="https://w3bl.com" class="underline underline-offset-4 hover:text-base-content">W3BL</a> product</p>
+	</div>
+</footer>

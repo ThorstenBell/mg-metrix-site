@@ -1,0 +1,69 @@
+---
+import { site, faqs } from '../data/site';
+
+const organizationId = `${site.url}/#organization`;
+
+const graph = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Organization',
+			'@id': organizationId,
+			name: site.name,
+			url: site.url,
+			logo: `${site.url}/logo.png`,
+			parentOrganization: { '@type': 'Organization', name: site.publisher.name, url: site.publisher.url },
+		},
+		{
+			'@type': 'WebSite',
+			'@id': `${site.url}/#website`,
+			name: site.name,
+			url: site.url,
+			inLanguage: 'en-GB',
+			publisher: { '@id': organizationId },
+		},
+		{
+			'@type': 'SoftwareApplication',
+			name: site.name,
+			url: site.url,
+			description: site.description,
+			applicationCategory: 'HealthApplication',
+			applicationSubCategory: 'Personal training and coaching',
+			operatingSystem: 'iOS, Android, Web',
+			inLanguage: ['en', 'nl'],
+			audience: { '@type': 'BusinessAudience', audienceType: 'Personal training businesses' },
+			featureList: [
+				'Programmes and workouts',
+				'Offline workout logging',
+				'Check-ins with coach review',
+				'White-label branding and custom web address',
+				'Exercise library',
+				'Separate database per business',
+			],
+			offers: {
+				'@type': 'Offer',
+				price: '2.50',
+				priceCurrency: 'EUR',
+				priceSpecification: {
+					'@type': 'UnitPriceSpecification',
+					price: '2.50',
+					priceCurrency: 'EUR',
+					valueAddedTaxIncluded: false,
+					unitText: 'active client per month',
+				},
+			},
+			publisher: { '@id': organizationId },
+		},
+		{
+			'@type': 'FAQPage',
+			mainEntity: faqs.map(({ question, answer }) => ({
+				'@type': 'Question',
+				name: question,
+				acceptedAnswer: { '@type': 'Answer', text: answer },
+			})),
+		},
+	],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

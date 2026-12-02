@@ -1,0 +1,138 @@
+---
+import mark from '../assets/brand/simple-dark.svg?url';
+
+const formEndpoint = 'https://formspree.io/f/maeedpyb';
+const recaptchaSiteKey = '6LcZGhMuAAAAADCIX71opEYk0lWh3zvBt83u4k_4';
+---
+
+<section id="demo" class="relative overflow-hidden bg-primary text-primary-content">
+	<img src={mark} alt="" aria-hidden="true" class="absolute top-1/2 -right-30 size-[480px] max-w-none -translate-y-1/2 opacity-18" />
+	<div class="relative mx-auto flex max-w-page flex-wrap items-center gap-14 px-6 py-26">
+		<div class="flex min-w-0 flex-[1_1_440px] flex-col items-start gap-6">
+			<h2 class="max-w-[760px] text-[clamp(36px,5vw,64px)] font-extrabold leading-[1.04] tracking-[-0.03em]">
+				Ready to put your coaching in their pocket?
+			</h2>
+			<p class="max-w-[560px] text-[19px] leading-[1.55] text-[#2B2112]">
+				Book a 20-minute demo and see MG Metrix with your own branding.
+			</p>
+		</div>
+
+		<form
+			id="demo-form"
+			action={formEndpoint}
+			method="POST"
+			data-recaptcha-key={recaptchaSiteKey}
+			aria-labelledby="demo-form-title"
+			class="flex min-w-0 flex-[1_1_400px] flex-col gap-4 rounded-[28px] bg-base-100 p-8 text-base-content shadow-[0_30px_60px_rgba(0,0,0,0.25)]"
+		>
+			<h3 id="demo-form-title" class="text-[21px] font-semibold">Book a demo</h3>
+
+			<label class="flex flex-col gap-1.5">
+				<span class="text-sm font-medium text-lead">Name</span>
+				<input type="text" name="Name" autocomplete="name" required class="input w-full border-field" />
+			</label>
+			<label class="flex flex-col gap-1.5">
+				<span class="text-sm font-medium text-lead">Email</span>
+				<input type="email" name="Email" autocomplete="email" required class="input w-full border-field" />
+			</label>
+			<label class="flex flex-col gap-1.5">
+				<span class="text-sm font-medium text-lead">Business name <span class="text-faint">(optional)</span></span>
+				<input type="text" name="Business" autocomplete="organization" class="input w-full border-field" />
+			</label>
+			<label class="flex flex-col gap-1.5">
+				<span class="text-sm font-medium text-lead">Anything we should know? <span class="text-faint">(optional)</span></span>
+				<textarea name="Message" rows="3" class="textarea w-full border-field"></textarea>
+			</label>
+
+			<!-- Honeypot: Formspree drops submissions that fill this in -->
+			<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+			<input type="hidden" name="_subject" value="Demo request from the MG Metrix site" />
+
+			<button type="submit" class="btn btn-primary btn-lg mt-2">Book a demo</button>
+			<p class="text-sm text-muted">
+				We'll only use your details to arrange your demo. See our <a href="/privacy/" class="text-base-content underline underline-offset-4">privacy notice</a>.
+			</p>
+			<p data-status role="status" aria-live="polite" tabindex="-1" class="min-h-6 text-sm outline-none"></p>
+		</form>
+	</div>
+</section>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('#demo-form');
+	const status = form?.querySelector<HTMLElement>('[data-status]');
+	const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+	const siteKey = form?.dataset.recaptchaKey;
+
+	type Recaptcha = {
+		ready(callback: () => void): void;
+		execute(siteKey: string, options: { action: string }): Promise<string>;
+	};
+
+	let recaptcha: Promise<Recaptcha> | undefined;
+
+	// Loaded on first use so visitors who never touch the form don't contact Google
+	function loadRecaptcha() {
+		recaptcha ??= new Promise<Recaptcha>((resolve, reject) => {
+			const script = document.createElement('script');
+			script.src = `https://www.google.com/recaptcha/api.js?render=${siteKey}`;
+			script.async = true;
+			script.onload = () => {
+				const { grecaptcha } = window as unknown as { grecaptcha: Recaptcha };
+				grecaptcha.ready(() => resolve(grecaptcha));
+			};
+			script.onerror = () => {
+				// Clear the failed load so the next submit can retry
+				script.remove();
+				recaptcha = undefined;
+				reject(new Error('reCAPTCHA failed to load'));
+			};
+			document.head.append(script);
+		});
+		return recaptcha;
+	}
+
+	function showStatus(message: string, isError: boolean) {
+		if (!status) return;
+		status.textContent = message;
+		status.classList.toggle('text-error', isError);
+		status.classList.toggle('text-success', !isError);
+		// Move focus to errors so keyboard and screen reader users land on what went wrong
+		if (isError) status.focus();
+	}
+
+	form?.addEventListener('focusin', () => loadRecaptcha().catch(() => {}), { once: true });
+
+	form?.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		form.setAttribute('aria-busy', 'true');
+		if (button) button.disabled = true;
+		showStatus('Sending…', false);
+
+		try {
+			const grecaptcha = await loadRecaptcha();
+			const body = new FormData(form);
+			// Formspree only reads the token from this exact field name
+			body.set('g-recaptcha-response', await grecaptcha.execute(siteKey!, { action: 'submit' }));
+
+			const response = await fetch(form.action, {
+				method: 'POST',
+				body,
+				headers: { Accept: 'application/json' },
+			});
+
+			if (response.ok) {
+				form.reset();
+				showStatus("Thanks! We'll be in touch shortly to book your demo.", false);
+			} else {
+				const data = await response.json().catch(() => null);
+				const message = data?.errors?.map((e: { message: string }) => e.message).join(', ');
+				showStatus(message || 'Something went wrong. Please try again in a moment.', true);
+			}
+		} catch {
+			showStatus('Could not send — check your connection or ad blocker and try again.', true);
+		} finally {
+			form.removeAttribute('aria-busy');
+			if (button) button.disabled = false;
+		}
+	});
+</script>

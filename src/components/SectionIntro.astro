@@ -1,0 +1,16 @@
+---
+interface Props {
+	eyebrow?: string;
+	title: string;
+	lead?: string;
+	class?: string;
+}
+
+const { eyebrow, title, lead, class: className } = Astro.props;
+---
+
+<div class:list={['flex flex-col gap-4', className]}>
+	{eyebrow && <p class="text-sm font-semibold uppercase tracking-[0.08em] text-primary">{eyebrow}</p>}
+	<h2 class="text-[clamp(34px,4vw,52px)] font-bold leading-[1.08] tracking-[-0.02em]">{title}</h2>
+	{lead && <p class="text-lg leading-relaxed text-lead">{lead}</p>}
+</div>

@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const controller = {
+	legalName: 'W3BL',
+	address: 'Kolthofhorst 54, 7531 EP Enschede, the Netherlands',
+	kvk: '98605003',
+	vat: 'NL005342447B77',
+	email: 'privacy@w3bl.com',
+};
+const hostingProvider = 'GitHub Pages (GitHub, Inc., United States)';
+const formRetention = 'up to 12 months';
+const supervisoryAuthority = { name: 'Autoriteit Persoonsgegevens', url: 'https://autoriteitpersoonsgegevens.nl' };
+const lastUpdated = '2 December 2026';
+---
+
+<Layout
+	title="Privacy notice · MG Metrix"
+	description="How MG Metrix collects, uses and protects personal data submitted through mgmetrix.com, and the rights you have under the GDPR."
+>
+	<article class="mx-auto flex max-w-190 flex-col gap-10 px-6 py-26 leading-relaxed text-lead [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-base-content [&_li]:ml-5 [&_li]:list-disc [&_p+p]:mt-3 [&_strong]:text-base-content [&_ul]:mt-3 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-1.5">
+		<header class="flex flex-col gap-4">
+			<p class="text-sm font-semibold uppercase tracking-[0.08em] text-primary">Legal</p>
+			<h1 class="text-[clamp(36px,5vw,56px)] font-bold leading-[1.06] tracking-[-0.03em] text-base-content">Privacy notice</h1>
+			<p class="text-faint">Last updated: {lastUpdated}</p>
+			<p class="text-lg">
+				This notice explains what personal data we collect through <strong>mgmetrix.com</strong>, why we collect it and what rights you have. It covers this website only. The MG Metrix app has its own privacy notice, which your training business will share with you.
+			</p>
+		</header>
+
+		<section>
+			<h2>Who we are</h2>
+			<p>
+				MG Metrix is a product of W3BL. The data controller for this website is {controller.legalName}, {controller.address}, registered with the Dutch Chamber of Commerce (KvK) under number {controller.kvk} (VAT number {controller.vat}).
+			</p>
+			<p>For any privacy question or request, email <a href={`mailto:${controller.email}`}>{controller.email}</a>.</p>
+		</section>
+
+		<section>
+			<h2>What we collect</h2>
+			<p><strong>When you book a demo</strong>, we collect the details you enter in the form:</p>
+			<ul>
+				<li>your name and email address</li>
+				<li>your business name, if you give it</li>
+				<li>anything you write in the message field</li>
+			</ul>
+			<p>
+				<strong>When you visit the site</strong>, our hosting provider automatically records standard technical data in server logs, such as your IP address, browser type and the pages requested. This is needed to deliver the site securely.
+			</p>
+			<p>
+				<strong>When you use the demo form</strong>, Google reCAPTCHA loads to check that you're a person and not a spam bot. It collects data such as your IP address, browser and device details and how you interact with the page, and it may set cookies. It doesn't load unless you use the form.
+			</p>
+			<p>
+				Apart from reCAPTCHA, we do not use cookies, and we do not use analytics or advertising trackers on this website. Our fonts are served from our own domain rather than a third party.
+			</p>
+		</section>
+
+		<section>
+			<h2>Why we use it</h2>
+			<ul>
+				<li>
+					<strong>To respond to your demo request</strong> and talk to you about MG Metrix. The legal basis is taking steps at your request before entering into a contract (Article 6(1)(b) GDPR) and our legitimate interest in replying to business enquiries (Article 6(1)(f)).
+				</li>
+				<li>
+					<strong>To protect the demo form from spam and abuse</strong>, using Google reCAPTCHA. The legal basis is our legitimate interest in keeping automated spam out of the form (Article 6(1)(f)).
+				</li>
+				<li>
+					<strong>To keep the website running and secure</strong>, using server logs. The legal basis is our legitimate interest in operating a secure website (Article 6(1)(f)).
+				</li>
+			</ul>
+			<p>
+				We don't sell your data or use it for profiling. The reCAPTCHA spam check is our only automated decision: it can block a form submission. If that happens, email us at <a href={`mailto:${controller.email}`}>{controller.email}</a> instead.
+			</p>
+		</section>
+
+		<section>
+			<h2>Who we share it with</h2>
+			<p>We use a small number of service providers who process data on our behalf, under data processing agreements:</p>
+			<ul>
+				<li>
+					<strong>Formspree, Inc.</strong> (United States) receives and forwards demo form submissions. See <a href="https://formspree.io/legal/privacy-policy/">Formspree's privacy policy</a>.
+				</li>
+				<li><strong>{hostingProvider}</strong> hosts this website and keeps its server logs.</li>
+			</ul>
+			<p>
+				<strong>Google Ireland Limited</strong> provides reCAPTCHA, and data it collects may be transferred to Google LLC in the United States. Google's <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms of Service</a> apply to your use of reCAPTCHA.
+			</p>
+			<p>
+				Where a provider processes data outside the European Economic Area, the transfer is protected by appropriate safeguards, such as the EU–US Data Privacy Framework or the European Commission's Standard Contractual Clauses.
+			</p>
+		</section>
+
+		<section>
+			<h2>How long we keep it</h2>
+			<p>
+				We keep demo requests for {formRetention} after our last contact with you, unless you become a customer, in which case our customer agreement applies. Server logs are kept for the period set by our hosting provider and are then deleted automatically.
+			</p>
+		</section>
+
+		<section>
+			<h2>Your rights</h2>
+			<p>Under the GDPR you have the right to:</p>
+			<ul>
+				<li>access the personal data we hold about you</li>
+				<li>have inaccurate data corrected</li>
+				<li>have your data deleted</li>
+				<li>restrict or object to how we use it</li>
+				<li>receive your data in a portable format</li>
+			</ul>
+			<p>
+				To use any of these rights, email <a href={`mailto:${controller.email}`}>{controller.email}</a>. We'll reply within one month. You also have the right to complain to the data protection authority, <a href={supervisoryAuthority.url}>{supervisoryAuthority.name}</a>.
+			</p>
+		</section>
+
+		<section>
+			<h2>Changes to this notice</h2>
+			<p>If we change how we handle personal data, we'll update this page and the date at the top.</p>
+		</section>
+	</article>
+</Layout>

@@ -1,0 +1,43 @@
+---
+import SectionIntro from './SectionIntro.astro';
+
+const steps = [
+	{
+		title: 'We set up your business',
+		body: 'Your logo, colours and your own web address — ready before your first client logs in.',
+		accent: 'bg-primary',
+	},
+	{
+		title: 'Invite your coaches and clients',
+		body: 'Accounts are invite-only, so only the people you add can see your business.',
+		accent: 'bg-accent',
+	},
+	{
+		title: 'Train, log, review',
+		body: 'Coaches programme, clients log, and every session feeds into the next.',
+		accent: 'bg-secondary',
+	},
+];
+---
+
+<section id="how" class="border-y border-line bg-base-200">
+	<div class="mx-auto flex max-w-page flex-wrap gap-14 px-6 py-26">
+		<SectionIntro
+			class="min-w-0 flex-[1_1_360px]"
+			eyebrow="How it works"
+			title="Up and running without the admin."
+			lead="We set up your business for you. Your coaches and clients just download the app and sign in."
+		/>
+		<ol class="flex min-w-0 flex-[1_1_520px] flex-col gap-4">
+			{steps.map(({ title, body, accent }, i) => (
+				<li class="flex items-start gap-5 rounded-box border border-neutral bg-base-300 p-6">
+					<span aria-hidden="true" class:list={['flex size-11 flex-none items-center justify-center rounded-full text-lg font-bold text-primary-content', accent]}>{i + 1}</span>
+					<div class="flex flex-col gap-1.5">
+						<h3 class="text-xl font-semibold">{title}</h3>
+						<p class="leading-relaxed text-muted">{body}</p>
+					</div>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>

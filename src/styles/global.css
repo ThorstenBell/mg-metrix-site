@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "@fontsource-variable/outfit";
+@plugin "daisyui";
+@plugin "daisyui/theme" {
+    name: "mgmetrix";
+    default: true;
+    prefersdark: true;
+    color-scheme: dark;
+
+    --color-base-100: #111214;   /* page */
+    --color-base-200: #16181B;   /* alt sections */
+    --color-base-300: #1C1E22;   /* cards */
+    --color-base-content: #F2F2F0;
+
+    --color-primary: #FBB03B;    /* amber */
+    --color-primary-content: #111214;
+    --color-secondary: #F15A24;  /* orange */
+    --color-secondary-content: #111214;
+    --color-accent: #F7853A;     /* in-between orange used for step 2 / "02" */
+    --color-accent-content: #111214;
+    --color-neutral: #2A2D33;    /* borders, inputs */
+    --color-neutral-content: #F2F2F0;
+
+    --radius-field: 2rem;        /* pill buttons */
+    --radius-box: 1.25rem;       /* cards */
+    --radius-selector: 1rem;
+    --border: 1px;
+}
+
+@theme {
+    --font-sans: "Outfit Variable", system-ui, sans-serif;
+    --container-page: 1200px;
+
+    /* Greys and tints from the design reference that sit outside the daisyUI palette */
+    --color-line: #24272C;       /* section dividers */
+    --color-outline: #3A3E45;    /* secondary button borders */
+    --color-field: #666B73;      /* form field borders, 3.5:1 on the page for WCAG 1.4.11 */
+    --color-lead: #B4B8BF;       /* intro paragraphs */
+    --color-muted: #A3A7AE;      /* card body copy */
+    --color-faint: #8F949B;      /* small print */
+    --color-tint: #2A2316;       /* icon tiles */
+    --color-tint-line: #3A2F1C;  /* amber-tinted borders */
+}

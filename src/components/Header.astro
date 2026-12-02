@@ -1,0 +1,24 @@
+---
+import lockup from '../assets/brand/lockup-dark.svg?url';
+
+const links = [
+	{ href: '/#features', label: 'Features' },
+	{ href: '/#how', label: 'How it works' },
+	{ href: '/#pricing', label: 'Pricing' },
+	{ href: '/#faq', label: 'FAQ' },
+];
+---
+
+<header class="border-b border-line">
+	<div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-6 py-[18px]">
+		<a href="/" class="flex items-center">
+			<img src={lockup} alt="MG Metrix" width="160" height="44" class="block h-11 w-auto" />
+		</a>
+		<nav aria-label="Main" class="flex flex-wrap items-center gap-7 text-[15px] font-medium">
+			{links.map(({ href, label }) => (
+				<a href={href} class="hidden text-base-content/80 hover:text-base-content md:inline">{label}</a>
+			))}
+			<a href="/#demo" class="btn btn-primary">Book a demo</a>
+		</nav>
+	</div>
+</header>

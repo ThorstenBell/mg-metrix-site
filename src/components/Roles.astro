@@ -1,0 +1,40 @@
+---
+import SectionIntro from './SectionIntro.astro';
+
+const roles = [
+	{
+		number: '01',
+		title: 'Clients',
+		body: "See today's session, log every set, follow coach notes and send check-ins — from their phone or browser.",
+		accent: 'text-primary',
+	},
+	{
+		number: '02',
+		title: 'Coaches',
+		body: "Write programmes, keep an eye on every client's training and review their check-ins in one place.",
+		accent: 'text-accent',
+		shaded: true,
+	},
+	{
+		number: '03',
+		title: 'Owners',
+		body: 'Manage coaches and clients, invite new members and set up your brand for the whole business.',
+		accent: 'text-secondary',
+	},
+];
+---
+
+<section>
+	<div class="mx-auto flex max-w-page flex-col gap-12 px-6 py-26">
+		<SectionIntro class="max-w-[680px]" eyebrow="Built for everyone in the gym" title="Three roles. One app." />
+		<ul class="grid overflow-hidden rounded-3xl border border-neutral md:grid-cols-3">
+			{roles.map(({ number, title, body, accent, shaded }) => (
+				<li class:list={['flex flex-col gap-4 border-neutral p-9 not-last:border-b md:not-last:border-r md:not-last:border-b-0', shaded && 'bg-base-200']}>
+					<span aria-hidden="true" class:list={['text-[56px] font-extrabold leading-none', accent]}>{number}</span>
+					<h3 class="text-[26px] font-semibold">{title}</h3>
+					<p class="leading-relaxed text-muted">{body}</p>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>

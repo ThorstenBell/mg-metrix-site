@@ -1,0 +1,21 @@
+---
+import SectionIntro from './SectionIntro.astro';
+import { faqs } from '../data/site';
+---
+
+<section id="faq" class="border-t border-line bg-base-200">
+	<div class="mx-auto flex max-w-[860px] flex-col gap-10 px-6 py-26">
+		<SectionIntro class="text-center" title="Questions, answered." />
+		<div class="flex flex-col gap-3">
+			{faqs.map(({ question, answer }, i) => (
+				<details open={i === 0} class="group rounded-[18px] border border-neutral bg-base-300 px-[26px] py-[22px]">
+					<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[19px] font-semibold [&::-webkit-details-marker]:hidden">
+						{question}
+						<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="flex-none text-primary transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"><path d="M6 9l6 6 6-6"></path></svg>
+					</summary>
+					<p class="mt-3 leading-relaxed text-muted">{answer}</p>
+				</details>
+			))}
+		</div>
+	</div>
+</section>

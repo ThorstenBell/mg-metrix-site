@@ -1,0 +1,38 @@
+---
+import PhoneMock from './PhoneMock.astro';
+import mark from '../assets/brand/simple-dark.svg?url';
+
+const highlights = ['iOS, Android & web', 'Logs workouts offline', 'English & Dutch'];
+---
+
+<section id="top" class="relative overflow-x-clip">
+	<div class="mx-auto flex max-w-page flex-wrap items-center gap-14 px-6 pt-22 pb-24">
+		<div class="flex min-w-0 flex-[1_1_480px] flex-col gap-7">
+			<p class="self-start rounded-full border border-tint-line bg-[#1D1912] px-3.5 py-2 text-sm font-semibold uppercase tracking-[0.08em] text-primary">
+				For personal training businesses
+			</p>
+			<h1 class="text-[clamp(44px,6vw,76px)] font-bold leading-[1.02] tracking-[-0.03em]">
+				Your coaching,<br />in every client's <span class="text-primary">pocket.</span>
+			</h1>
+			<p class="max-w-[540px] text-xl leading-[1.55] text-lead">
+				MG Metrix lets your coaches programme, track and review every session — and gives your clients an app that carries your brand on iOS, Android and the web.
+			</p>
+			<div class="flex flex-wrap gap-3.5">
+				<a href="#demo" class="btn btn-primary btn-lg">Book a demo</a>
+				<a href="#how" class="btn btn-outline btn-lg border-outline">See how it works</a>
+			</div>
+			<ul class="mt-2 flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] text-muted">
+				{highlights.map((item) => (
+					<li class="flex items-center gap-2">
+						<span aria-hidden="true" class="size-2 rounded-full bg-secondary"></span>{item}
+					</li>
+				))}
+			</ul>
+		</div>
+
+		<div class="relative flex min-w-0 flex-[1_1_380px] justify-center py-6">
+			<img src={mark} alt="" aria-hidden="true" class="absolute top-1/2 left-1/2 size-[520px] max-w-none -translate-1/2 opacity-16" />
+			<PhoneMock />
+		</div>
+	</div>
+</section>

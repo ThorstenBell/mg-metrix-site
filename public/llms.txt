@@ -1,0 +1,41 @@
+# MG Metrix
+
+> MG Metrix is a white-label training app for personal training businesses. Coaches write programmes and review client check-ins; clients log workouts on iOS, Android and the web, under the business's own brand. MG Metrix is a W3BL product (https://w3bl.com).
+
+## Who it is for
+
+- Personal training businesses and gyms with coaches and clients
+- Three roles in one app: clients, coaches and owners
+
+## Features
+
+- Programmes and workouts: build blocks and sessions once, assign them to clients, and adjust as they progress
+- Offline logging: clients keep logging sets without signal; data syncs when they reconnect
+- Check-ins with coach review: clients submit check-in and intake forms; coaches review, comment and sign them off
+- White-label branding: after sign-in the app shows the business's logo and colours, and the web app lives at a custom address such as yourgym.mgmetrix.com
+- Exercise library: coach-written movements with cues
+- Data separation: every business has its own database; accounts are invite-only, with Sign in with Apple and Google
+
+## Platforms and languages
+
+- iOS, Android and web
+- English and Dutch
+
+## Pricing
+
+- €2.50 per active client per month, coaches included
+- €49 monthly minimum and a €199 one-time setup fee (branding, app setup, custom domain)
+- Prices exclude VAT and are invoiced directly to the business. Clients do not pay through an app store.
+
+## Getting started
+
+1. MG Metrix sets up the business: logo, colours and web address
+2. The business invites its coaches and clients (invite-only)
+3. Coaches programme, clients log, and each session feeds into the next
+
+Book a demo: https://mgmetrix.com/#demo
+
+## Pages
+
+- [Home](https://mgmetrix.com/): product overview, features, roles, how it works, pricing, FAQ
+- [Privacy notice](https://mgmetrix.com/privacy): how website data, including demo requests, is handled

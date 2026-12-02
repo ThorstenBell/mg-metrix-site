@@ -1,0 +1,59 @@
+---
+import SectionIntro from './SectionIntro.astro';
+
+// Icon markup is the inner content of a 24×24 stroke icon
+const features = [
+	{
+		title: 'Programmes & workouts',
+		body: 'Build blocks and sessions once, assign them to clients, and adjust as they progress.',
+		icon: '<rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path>',
+	},
+	{
+		title: 'Logs offline',
+		body: "No signal in the basement gym? Clients keep logging sets and it syncs when they're back online.",
+		icon: '<path d="M2 8.8a15 15 0 0 1 20 0"></path><path d="M5 12.6a10 10 0 0 1 14 0"></path><path d="M8.5 16.3a5 5 0 0 1 7 0"></path><path d="M3 3l18 18"></path>',
+	},
+	{
+		title: 'Check-ins with coach review',
+		body: 'Clients submit check-in and intake forms; coaches review, comment and sign them off.',
+		icon: '<path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path>',
+	},
+	{
+		title: 'Your brand, not ours',
+		body: 'After sign-in, the app shows your logo and colours, and your web app lives at <span class="text-base-content">yourgym.mgmetrix.com</span>.',
+		icon: '<path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"></path><path d="M5 21h14"></path>',
+	},
+	{
+		title: 'Exercise library',
+		body: 'A coach-written library of movements with cues, ready to drop into any programme.',
+		icon: '<path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"></path>',
+	},
+	{
+		title: 'Your data, kept separate',
+		body: 'Every business gets its own database. Accounts are invite-only, with Sign in with Apple and Google.',
+		icon: '<rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path>',
+	},
+];
+---
+
+<section id="features" class="border-y border-line bg-base-200">
+	<div class="mx-auto flex max-w-page flex-col gap-14 px-6 py-26">
+		<SectionIntro
+			class="max-w-[680px]"
+			eyebrow="Features"
+			title="Everything between the programme and the PR."
+			lead="One app for your whole business: coaches write the plan, clients log the work, and nothing gets lost in a spreadsheet or a WhatsApp thread."
+		/>
+		<ul class="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-5">
+			{features.map(({ title, body, icon }) => (
+				<li class="flex flex-col gap-3.5 rounded-box border border-neutral bg-base-300 p-7">
+					<span class="flex size-12 items-center justify-center rounded-[14px] bg-tint">
+						<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary" set:html={icon} />
+					</span>
+					<h3 class="text-[21px] font-semibold">{title}</h3>
+					<p class="leading-relaxed text-muted" set:html={body} />
+				</li>
+			))}
+		</ul>
+	</div>
+</section>

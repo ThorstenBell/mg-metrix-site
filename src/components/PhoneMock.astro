@@ -1,0 +1,71 @@
+---
+const loggedSets = [
+	{ set: 1, kg: 100, reps: 5, done: true },
+	{ set: 2, kg: 100, reps: 5, done: true },
+	{ set: 3, kg: 100, reps: 5, done: false },
+];
+---
+
+<div role="img" aria-label="The MG Metrix client app showing today's workout, Lower A, with back squat sets being logged and a coach note on Romanian deadlifts" class="relative flex w-80 flex-col gap-3.5 rounded-[44px] border-[10px] border-[#26292E] bg-[#0B0C0D] px-[18px] pt-[22px] pb-[26px] shadow-[0_40px_80px_rgba(0,0,0,0.5)]">
+	<div class="flex items-center justify-between">
+		<div class="flex items-center gap-2.5">
+			<span class="flex size-[34px] items-center justify-center rounded-[10px] bg-neutral text-xs font-bold text-primary">YG</span>
+			<span class="text-sm font-semibold text-[#C9CCD1]">Your Gym</span>
+		</div>
+		<span class="size-[30px] rounded-full bg-neutral"></span>
+	</div>
+
+	<div class="flex flex-col gap-0.5 pt-1.5">
+		<span class="text-xs font-semibold uppercase tracking-[0.08em] text-muted">Today · Week 3</span>
+		<span class="text-2xl font-bold">Lower A</span>
+	</div>
+
+	<div class="flex flex-col gap-2.5 rounded-[18px] bg-[#1A1C20] p-3.5">
+		<div class="flex items-baseline justify-between">
+			<span class="font-semibold">Back squat</span><span class="text-[13px] text-muted">3 × 5</span>
+		</div>
+		<div class="grid grid-cols-[28px_1fr_1fr_28px] gap-2 text-[11px] uppercase tracking-[0.06em] text-faint">
+			<span>Set</span><span>kg</span><span>Reps</span><span></span>
+		</div>
+		{loggedSets.map(({ set, kg, reps, done }) => (
+			<div class="grid grid-cols-[28px_1fr_1fr_28px] items-center gap-2 text-[15px]">
+				<span class="text-muted">{set}</span>
+				{done ? (
+					<>
+						<span class="rounded-lg bg-line px-2.5 py-1.5">{kg}</span>
+						<span class="rounded-lg bg-line px-2.5 py-1.5">{reps}</span>
+						<span class="flex size-[26px] items-center justify-center rounded-full bg-primary">
+							<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111214" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+						</span>
+					</>
+				) : (
+					<>
+						<span class="rounded-lg border border-dashed border-outline px-[9px] py-[5px] text-faint">{kg}</span>
+						<span class="rounded-lg border border-dashed border-outline px-[9px] py-[5px] text-faint">{reps}</span>
+						<span class="size-6 rounded-full border border-outline"></span>
+					</>
+				)}
+			</div>
+		))}
+	</div>
+
+	<div class="flex flex-col gap-1.5 rounded-[18px] bg-[#1A1C20] p-3.5">
+		<div class="flex items-baseline justify-between">
+			<span class="font-semibold">Romanian deadlift</span><span class="text-[13px] text-muted">3 × 8</span>
+		</div>
+		<span class="text-[13px] text-muted">Coach note: keep the bar close, pause at the knee.</span>
+	</div>
+
+	<div class="flex items-center justify-between rounded-[18px] bg-[#1A1C20] p-3.5">
+		<span class="font-semibold">Walking lunge</span><span class="text-[13px] text-muted">3 × 10</span>
+	</div>
+
+	<div class="flex items-center justify-between gap-2.5 pt-1">
+		<div class="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
+			<div class="h-full w-[28%] bg-linear-to-r from-secondary to-primary"></div>
+		</div>
+		<span class="text-xs text-muted">2 of 9 sets</span>
+	</div>
+
+	<span class="rounded-[14px] bg-primary p-3.5 text-center text-[15px] font-bold text-primary-content">Finish workout</span>
+</div>
